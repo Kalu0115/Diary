@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Diary</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #343a40;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+        }
+
+        /* Top Actions */
+        .top-actions {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .top-actions a {
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 8px;
+            background-color: #007bff;
+            color: white;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .top-actions a:hover {
+            background-color: #0056b3;
+        }
+
+        /* Entry Cards */
+        .entry-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .entry-card h2 {
+            margin-top: 0;
+            color: #343a40;
+        }
+
+        .entry-card .date {
+            color: #6c757d;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .entry-card p {
+            line-height: 1.6;
+            color: #495057;
+        }
+
+        .entry-card .actions {
+            margin-top: 15px;
+        }
+
+        .entry-card .actions a {
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            margin-right: 10px;
+            font-size: 0.9em;
+            transition: 0.3s;
+        }
+
+        .edit-btn {
+            background-color: #ffc107;
+            color: #212529;
+        }
+
+        .edit-btn:hover {
+            background-color: #e0a800;
+        }
+
+        .delete-btn {
+            background-color: #dc3545;
+            color: #fff;
+        }
+
+        .delete-btn:hover {
+            background-color: #a71d2a;
+        }
+
+        /* Empty message */
+        .empty-message {
+            text-align: center;
+            color: #6c757d;
+            font-style: italic;
+            margin-top: 40px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>My Diary Entries</h1>
+
+        <div class="top-actions">
+            <a href="{% url 'add_entry' %}">Add New Entry</a>
+            <a href="{% url 'logout' %}">Logout</a>
+          
+
+        </div>
+
+        {% for entry in entries %}
+            <div class="entry-card">
+                <h2>{{ entry.title }}</h2>
+                <div class="date">{{ entry.created_at|date:"Y-m-d H:i" }}</div>
+                <p>{{ entry.content|linebreaks }}</p>
+                <div class="actions">
+                    <a href="{% url 'edit_entry' entry.pk %}" class="edit-btn">Edit</a>
+                    <a href="{% url 'delete_entry' entry.pk %}" class="delete-btn">Delete</a>
+                </div>
+            </div>
+        {% empty %}
+            <div class="empty-message">
+                No entries yet. Add one!
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
